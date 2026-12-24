@@ -48,15 +48,15 @@ export const featuredProjects: Featured[] = [
     {
         name: "Stellar Night",
         description: "Fly through the solar system. Follow a planet, change its orbit or speed up time.",
-        siteUrl: "https://cmworks.github.io/Stellar-Night/",
-        sourceUrl: "https://github.com/CMWorks/Stellar-Night",
+        siteUrl: "https://stellar.cmoore.dev/",
+        sourceUrl: "https://github.com/CMWorks/stellar",
         background: "black",
         image: {
             small: stellarSmall,
             large: stellarLarge,
             height: 1200,
-            alt: "Earth and the Moon in the foreground, with the Sun and other planets on their orbits behind them",
-            focus: "85% 85%",
+            alt: "Saturn and its rings, with stars and thin orbit lines behind them",
+            focus: "50% 50%",
         },
     },
 ];
