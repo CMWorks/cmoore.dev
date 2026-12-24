@@ -1,0 +1,214 @@
+:root {
+    --text: #111;
+    --quiet: #5c5c5c;
+    --line: #ddd;
+    --page: #fff;
+    --gutter: 40px;
+
+    color-scheme: light;
+    font-family: "Schibsted Grotesk Variable", system-ui, sans-serif;
+    font-size: 118.75%; /* 19px, unless the reader chose a larger font in their browser */
+    line-height: 1.5;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+body {
+    background: var(--page);
+    color: var(--text);
+}
+
+h1,
+h2 {
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+}
+
+h1 {
+    font-size: clamp(2rem, 4.6vw, 3.6rem);
+}
+
+h2 {
+    font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+}
+
+p {
+    text-wrap: pretty;
+}
+
+a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    overflow-wrap: anywhere; /* lets the email address break on very narrow screens */
+}
+
+a:hover {
+    text-decoration-thickness: 3px;
+}
+
+a:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 4px;
+}
+
+/* Layout shared by every section */
+
+.content {
+    width: min(1240px, 100% - 2 * var(--gutter));
+    margin-inline: auto;
+}
+
+.columns {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    column-gap: 40px;
+}
+
+/* Header */
+
+.header {
+    /* Keeps the header above the image that follows it. */
+    position: relative;
+    z-index: 1;
+    padding-top: 44px;
+}
+
+/* Featured projects */
+
+.featured {
+    background: var(--page);
+    color: var(--text);
+    padding-bottom: 104px;
+}
+
+.featured-black {
+    --page: #000;
+    --text: #fff;
+}
+
+.featured-image {
+    display: block;
+}
+
+.featured-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    /* Leaves room for the project name on the first screen. Below 39vw it would crop into the picture. */
+    max-height: max(39vw, min(1000px, 100svh - 320px));
+    object-fit: cover;
+    /* Fades out lines that would otherwise stop dead at the bottom edge. */
+    mask-image: linear-gradient(#000 94%, transparent);
+}
+
+.featured-text {
+    padding-top: 36px;
+}
+
+.header p,
+.featured-text p {
+    max-width: 34em;
+    text-wrap: balance;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 28px;
+    margin-top: 28px;
+}
+
+.button {
+    padding: 12px 22px;
+    background: var(--text);
+    color: var(--page);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.button:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+}
+
+/* Other projects */
+
+.others {
+    padding-block: 96px 120px;
+}
+
+.others h2 {
+    margin-bottom: 28px;
+}
+
+.others ul {
+    padding: 0;
+    list-style: none;
+}
+
+.others li {
+    padding-block: 20px;
+    border-top: 1px solid var(--line);
+}
+
+.others a {
+    place-self: start;
+    font-weight: 600;
+}
+
+.other-details {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px 40px;
+}
+
+.year {
+    color: var(--quiet);
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 720px) {
+    :root {
+        --gutter: 20px;
+        font-size: 106.25%; /* 17px */
+    }
+
+    .header {
+        padding-top: 28px;
+    }
+
+    .columns {
+        grid-template-columns: 1fr;
+        row-gap: 8px;
+    }
+
+    .featured {
+        padding-bottom: 64px;
+    }
+
+    .featured-text {
+        padding-top: 24px;
+    }
+
+    .featured-image img {
+        aspect-ratio: 1.55;
+    }
+
+    .featured-black img {
+        aspect-ratio: 1.3;
+    }
+
+    .others {
+        padding-block: 64px 72px;
+    }
+
+    .other-details {
+        flex-direction: column;
+    }
+}
