@@ -34,8 +34,8 @@ export const featuredProjects: Featured[] = [
         name: "3D Math",
         description:
             "Type an equation, such as z=sin(x)+sin(y), and see its surface. It can also show tangent planes, estimated volumes, contour lines and vector fields.",
-        siteUrl: "https://cmworks.github.io/3D-Surface/",
-        sourceUrl: "https://github.com/CMWorks/CMWorks.github.io/tree/master/3D-Surface",
+        siteUrl: "https://3d-math.cmoore.dev/",
+        sourceUrl: "https://github.com/CMWorks/3d-math",
         background: "white",
         image: {
             small: mathSmall,
